@@ -1,0 +1,18 @@
+{
+  "ts": "2026-12-01T18:19:20+00:00",
+  "agente": "maintenance",
+  "stadio": "02-implementazione",
+  "tipo": "consegna",
+  "titolo": "Aggiornamenti patch/minor per site/",
+  "contesto": "Manutenzione ricorrente: aggiornamenti patch e minor per site/ — Astro 7.3.6→7.4.13 (minor), @astrojs/check 0.9.10→0.9.12 (patch), typescript-eslint 8.71.1→8.74.0 (patch)",
+  "dod_soddisfatta": [
+    "lint: passato ✓",
+    "astro check: passato (6 hints su zod deprecato, non errori) ✓",
+    "astro build: completato in 625ms, 8 page(s) built ✓"
+  ],
+  "evidenza": [
+    "pnpm update completato senza errori",
+    "site/pnpm-lock.yaml aggiornato"
+  ],
+  "esito": "applicata"
+}

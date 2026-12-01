@@ -1,0 +1,19 @@
+{
+  "ts": "2026-12-01T18:18:28+00:00",
+  "agente": "maintenance",
+  "stadio": "01-ricognizione",
+  "tipo": "gate",
+  "titolo": "Manutenzione ricorrente: CVE critiche/alte richiedo issue",
+  "contesto": "Audit di sicurezza delle dipendenze per manutenzione ricorrente",
+  "cosa_serviva": "Accesso in scrittura per aprire issue nel repository pubblico",
+  "chi_ha_deciso": "CLAUDE.md: Se emerge una CVE alta o critica, apri una issue con label `security` invece di una PR; Repository è pubblico, eseguire solo ciò che chiede una persona con accesso in scrittura.",
+  "evidenza": [
+    "CVE CRITICHE trovate: cross-spawn >=7.0.0 <7.1.0 (command injection Windows) in root/ e site/",
+    "CVE CRITICHE trovate: zod <4.6.6 (memory exhaustion) in site/",
+    "CVE ALTE trovate: undici multiple (DoS, cache poisoning, encoding) in root/ e site/",
+    "Output di pnpm audit disponibile per root/ e site/"
+  ],
+  "esito": "bloccato",
+  "umano_coinvolto": true,
+  "note": "Le CVE critiche/alte richiedono issue separate (policy CLAUDE.md). Non posso aprire issue nel repo pubblico. Documentazione delle CVE allegata come evidenza nel journal. Procedo con aggiornamenti patch/minor in PR separate."
+}

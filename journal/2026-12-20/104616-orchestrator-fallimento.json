@@ -1,0 +1,16 @@
+{
+  "ts": "2026-12-20T10:46:16+01:00",
+  "agente": "orchestrator",
+  "issue": "107",
+  "stadio": "manutenzione",
+  "tipo": "fallimento",
+  "titolo": "ci rossa sulla #113: astro 7.5.2 rifiuta Node 22.23.2 di .nvmrc",
+  "contesto": "In locale le suite erano verdi con Node v22.23.5, non con la versione di .nvmrc (22.23.2): il passo 'site/ — build' della ci ha fallito con «Node.js v22.23.2 is not supported by Astro! ... >=22.23.4».",
+  "evidenza": [
+    "pnpm view astro@7.4.7 engines.node -> '>=22.23.4', idem 7.5.0 e 7.5.2: nessuna versione di astro senza le CVE accetta 22.23.2",
+    "correzione: .nvmrc 22.23.5 (l'ultima 22.23.x, la stessa usata in locale), engines di site/ a >=22.23.4, CLAUDE.md allineato; site pnpm build exit 0; tests/ci 'FAILED (failures=1, skipped=2)', stesso test di prima"
+  ],
+  "cosa_si_e_imparato": "le suite vanno eseguite con la versione di Node di .nvmrc, non con quella che il container ha già: node -v andava confrontato con .nvmrc prima di dichiarare verde",
+  "esito": "corretto sul ramo",
+  "umano_coinvolto": false
+}

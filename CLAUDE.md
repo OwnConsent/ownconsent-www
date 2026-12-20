@@ -81,10 +81,12 @@ IVA e dati di pagamento restano fuori, deliberatamente.
     node -v   ->  v22.23.2
     pnpm -v   ->  12.4.1
 
-`.nvmrc` porta la versione esatta. Il minimo del progetto e' Node >= 22.12: sotto quella
-Astro 5 non parte. Quando `@frontend` crea `site/package.json`, ci mette anche:
+`.nvmrc` porta la versione esatta, 22.23.5 dal 20/12 (PR #113). Il minimo di `site/` e'
+Node >= 22.23.4: astro 7.4.7 e successive, le prime senza le CVE delle #107-#111,
+rifiutano di costruire sotto quella (misurato in ci: «Node.js v22.23.2 is not supported
+by Astro!»). Quando `@frontend` crea `site/package.json`, ci mette anche:
 
-    "engines":        { "node": ">=22.12.0", "pnpm": ">=12" }
+    "engines":        { "node": ">=22.23.4", "pnpm": ">=12" }
     "packageManager": "pnpm@12.4.1"
 
 Il secondo campo non e' decorativo: corepack lo legge e blocca chi arriva con un pnpm

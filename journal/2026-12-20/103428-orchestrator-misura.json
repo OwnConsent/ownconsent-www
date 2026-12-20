@@ -1,0 +1,19 @@
+{
+  "ts": "2026-12-20T10:34:28+01:00",
+  "agente": "orchestrator",
+  "issue": "112",
+  "stadio": "manutenzione",
+  "tipo": "misura",
+  "titolo": "i 162 fallimenti della #112 sono la suite senza browser Playwright, non difetti del sito",
+  "contesto": "La #112 l'ha aperta il notturno l'08/12 (run 48060848532) con «pnpm test: 162 failed, 196 passed» e fallimenti in 0-2ms. Il workflow claude-nightly-maintenance.yml fa solo checkout e lancia l'agente: nessun passo installa le dipendenze né i browser di Playwright. ci su main 4554c79 era verde il 09/10.",
+  "evidenza": [
+    "su main 4554c79, Node v22.23.5, pnpm 12.4.1, Playwright 1.63.0 con chromium 1243 presente: pnpm exec playwright test --list -> 'Total: 358 tests in 28 files'; pnpm test -> '358 passed (48.8s)', exit 0",
+    "stesso albero con PLAYWRIGHT_BROWSERS_PATH=/tmp/nobrowsers: pnpm test -> '162 failed', '196 passed (39.7s)', exit 1; errore \"Executable doesn't exist at /tmp/nobrowsers/chromium_headless_shell-1243/...\". I conteggi coincidono con quelli della #112",
+    "il log del run 48060848532 non contiene l'output dei comandi dell'agente: la causa nel job notturno è dedotta dalla coincidenza dei numeri, non letta"
+  ],
+  "non_misurato": [
+    "il comportamento del notturno con i browser installati: non lanciato"
+  ],
+  "esito": "nessuna correzione al sito necessaria",
+  "umano_coinvolto": false
+}

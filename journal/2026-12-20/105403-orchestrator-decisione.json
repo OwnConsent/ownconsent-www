@@ -1,0 +1,29 @@
+{
+  "ts": "2026-12-20T10:54:03+01:00",
+  "agente": "orchestrator",
+  "issue": "112",
+  "stadio": "manutenzione",
+  "tipo": "decisione",
+  "titolo": "il workflow notturno installa Node, dipendenze e Chromium prima di lanciare l'agente",
+  "contesto": "La #112 nasceva da un pnpm test lanciato dall'agente su un runner senza browser Playwright (journal/2026-12-20/103428). Andrea ha chiesto di sistemare il notturno il 20/12.",
+  "alternative": [
+    {
+      "opzione": "dire all'agente, nel prompt, di installare dipendenze e browser",
+      "scartata_perche": "dipende dal fatto che l'agente lo faccia, e l'agente che ha aperto la #112 aveva già tutto ciò che serviva per farlo; un passo del workflow gira sempre"
+    },
+    {
+      "opzione": "installare tutti i browser di Playwright",
+      "scartata_perche": "playwright.config.ts non dichiara progetti, la suite usa solo Chromium, come ci.yml"
+    }
+  ],
+  "evidenza": [
+    "passi copiati da ci.yml (setup-node allo stesso SHA, node-version-file .nvmrc, corepack, pnpm install --frozen-lockfile in site/ e in radice, playwright install --with-deps chromium) più ASTRO_TELEMETRY_DISABLED a livello di job, come ci.yml",
+    "yaml.safe_load: 7 passi nell'ordine checkout, Node, corepack, site/, radice, Chromium, claude-code-action",
+    "tests/ci: 'Ran 203 tests', 'FAILED (failures=1, skipped=2)', lo stesso test_uscita_imprevista_di_prepara_decisione_non_presa che fallisce su main quando si gira come root"
+  ],
+  "non_misurato": [
+    "un'esecuzione reale del notturno con questi passi: workflow_dispatch lancerebbe l'agente, che può aprire issue e PR, e l'azione Claude fallisce dal 15/12 in 2 s senza consumo"
+  ],
+  "esito": "applicata sul ramo, PR non aperta",
+  "umano_coinvolto": true
+}

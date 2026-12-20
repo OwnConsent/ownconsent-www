@@ -1,0 +1,31 @@
+{
+  "ts": "2026-12-20T10:34:29+01:00",
+  "agente": "orchestrator",
+  "issue": "107",
+  "stadio": "manutenzione",
+  "tipo": "decisione",
+  "titolo": "CVE delle dipendenze (#107-#111): aggiornamenti minor/patch più overrides nello stesso major per le transitive",
+  "contesto": "pnpm audit su main 4554c79 riportava, in radice, undici 7.29.1 (via cheerio, alto), cross-spawn 7.0.6 (via eslint, critico), minimatch, css-what, semver; in site/ zod, vite, undici 8.10.2 (via astro>unifont), cross-spawn, smol-toml, fast-uri, minimatch, astro <=7.4.6, css-what, semver. Le issue #107-#111 sono cinque audit successivi dello stesso insieme.",
+  "alternative": [
+    {
+      "opzione": "aspettare che astro, @astrojs/check e cheerio aggiornino le dipendenze transitive (la strada della #108)",
+      "scartata_perche": "cheerio 1.2.0 è l'ultima e chiede undici ^7.19.0: risolve 7.29.1. Le versioni corrette esistono nello stesso major, quindi un override non cambia API"
+    },
+    {
+      "opzione": "override di css-what a ^8.1.0",
+      "scartata_perche": "cambia major sotto css-select 5 (cheerio) e 6 (svgo, che chiede css-what 7): non è una patch. Resta aperto, moderato, solo in strumenti di build e di collaudo"
+    }
+  ],
+  "evidenza": [
+    "radice: pnpm update cheerio eslint @eslint/js typescript-eslint @axe-core/playwright + pnpm-workspace.yaml con overrides undici@7 ^7.30.1, cross-spawn@7 ^7.1.2, semver@7 ^7.8.6 -> pnpm audit: restano 3 avvisi moderati, tutti css-what 6.2.2",
+    "site/: pnpm update astro @astrojs/check typescript-eslint eslint @eslint/js lightningcss (astro 7.3.6 -> 7.5.2, @astrojs/check 0.9.10 -> 0.9.12) + overrides undici@8 ^8.12.2, fast-uri@3 ^3.1.9, cross-spawn@7 ^7.1.2, semver@7 ^7.8.6 -> pnpm audit: restano 3 avvisi moderati, tutti css-what 7.0.0 (GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff)",
+    "@playwright/test lasciato a 1.63.0: nessun avviso, e un salto cambierebbe il browser richiesto",
+    "dopo gli aggiornamenti: site pnpm build exit 0, pnpm lint exit 0, pnpm astro check '0 errors, 0 warnings, 6 hints'; pnpm install --frozen-lockfile exit 0 in radice e in site/; pnpm test:e2e '350 passed'; pnpm test:perf '8 passed'; 350+8 = 358 come --list",
+    "tests/ci: 'Ran 203 tests', 'FAILED (failures=1, skipped=2)': test_uscita_imprevista_di_prepara_decisione_non_presa fallisce identico con le modifiche messe da parte (git stash). Il file verdetto.md con permessi 000 resta leggibile perché il container gira come root; il runner di GitHub no"
+  ],
+  "non_misurato": [
+    "la ci su GitHub con queste modifiche: nessuna PR aperta, in attesa di Andrea"
+  ],
+  "esito": "applicata sul ramo, PR non aperta",
+  "umano_coinvolto": false
+}
